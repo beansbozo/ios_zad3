@@ -24,18 +24,13 @@ jobs:
         run: sed -i '' 's/objectVersion = 110;/objectVersion = 77;/g' "Zadanie3.xcodeproj/project.pbxproj"
 
       - name: Kompilacja projektu za pomocą targetu
-        run: |
-          xcodebuild clean build \
-            -project "Zadanie3.xcodeproj" \
-            -target "Zadanie3" \
-            -destination 'generic/platform=iOS Simulator' \
-            -configuration Debug \
-            -derivedDataPath "$PWD/build" \
-            CODE_SIGNING_ALLOWED=NO \
-            SYMROOT=$PWD/build
+        run: xcodebuild clean build -project "Zadanie3.xcodeproj" -target "Zadanie3" -destination "generic/platform=iOS Simulator" -configuration Debug CODE_SIGNING_ALLOWED=NO CONFIGURATION_BUILD_DIR="$PWD/build/output"
+
+      - name: Sprawdzenie wygenerowanych plików
+        run: ls -la "$PWD/build/output"
 
       - name: Zapisanie skompilowanej aplikacji (Artefakt)
         uses: actions/upload-artifact@v4
         with:
           name: ios-app-build
-          path: build/Build/Products/**/*.app
+          path: build/output/*.app
