@@ -26,8 +26,8 @@ jobs:
       - name: Kompilacja projektu za pomocą targetu
         run: |
           xcodebuild clean build \
-            -project "NazwaTwojegoProjektu.xcodeproj" \
-            -target "NazwaTwojegoTargetu" \
+            -project "Zadanie3.xcodeproj" \
+            -target "Zadanie3" \
             -destination 'generic/platform=iOS Simulator' \
             -configuration Debug \
             CODE_SIGNING_ALLOWED=NO \
