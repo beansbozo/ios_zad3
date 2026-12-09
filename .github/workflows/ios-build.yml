@@ -24,13 +24,29 @@ jobs:
         run: sed -i '' 's/objectVersion = 110;/objectVersion = 77;/g' "Zadanie3.xcodeproj/project.pbxproj"
 
       - name: Kompilacja projektu za pomocą targetu
-        run: xcodebuild clean build -project "Zadanie3.xcodeproj" -target "Zadanie3" -destination "generic/platform=iOS Simulator" -configuration Debug CODE_SIGNING_ALLOWED=NO CONFIGURATION_BUILD_DIR="$PWD/build/output"
+        run: xcodebuild clean build -project "Zadanie3.xcodeproj" -target "Zadanie3" -destination "generic/platform=iOS Simulator" -configuration Debug CODE_SIGNING_ALLOWED=NO IPHONEOS_DEPLOYMENT_TARGET=18.0 CONFIGURATION_BUILD_DIR="$PWD/build/output"
 
-      - name: Sprawdzenie wygenerowanych plików
-        run: ls -la "$PWD/build/output"
+      - name: Uruchomienie aplikacji w symulatorze i zrzut ekranu
+        run: |
+          UDID=$(xcrun simctl list devices available -j | python3 -c "import sys, json; data = json.load(sys.stdin)['devices']; devs = [d['udid'] for k, v in data.items() if 'iOS' in k for d in v if 'iPhone' in d['name']]; print(devs[-1])")
+          BUNDLE_ID=$(/usr/libexec/PlistBuddy -c "Print :CFBundleIdentifier" "$PWD/build/output/Zadanie3.app/Info.plist")
+          xcrun simctl boot "$UDID"
+          xcrun simctl bootstatus "$UDID" -b
+          xcrun simctl install "$UDID" "$PWD/build/output/Zadanie3.app"
+          xcrun simctl privacy "$UDID" grant location "$BUNDLE_ID"
+          xcrun simctl location "$UDID" set 52.2297,21.0122
+          xcrun simctl launch "$UDID" "$BUNDLE_ID"
+          sleep 5
+          xcrun simctl io "$UDID" screenshot "$PWD/screenshot.png"
 
       - name: Zapisanie skompilowanej aplikacji (Artefakt)
         uses: actions/upload-artifact@v4
         with:
           name: ios-app-build
           path: build/output/*.app
+
+      - name: Zapisanie zrzutu ekranu symulatora
+        uses: actions/upload-artifact@v4
+        with:
+          name: simulator-screenshot
+          path: screenshot.png
