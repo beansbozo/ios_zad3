@@ -30,6 +30,7 @@ jobs:
             -target "Zadanie3" \
             -destination 'generic/platform=iOS Simulator' \
             -configuration Debug \
+            -derivedDataPath "$PWD/build" \
             CODE_SIGNING_ALLOWED=NO \
             SYMROOT=$PWD/build
 
@@ -37,4 +38,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: ios-app-build
-          path: build/Debug-iphonesimulator/*.app
+          path: build/Build/Products/**/*.app
