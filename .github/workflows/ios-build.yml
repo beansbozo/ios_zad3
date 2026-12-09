@@ -15,16 +15,13 @@ jobs:
       - name: Pobranie kodu z repozytorium
         uses: actions/checkout@v4
 
-      - name: Lista zainstalowanych wersji Xcode na maszynie
-        run: ls -d /Applications/Xcode*.app
-
       - name: Wybór najnowszej stabilnej wersji Xcode
         uses: maxim-lobanov/setup-xcode@v1
         with:
           xcode-version: 'latest-stable'
 
-      - name: Sprawdzenie aktywnej wersji Xcode
-        run: xcodebuild -version
+      - name: Dopasowanie wersji formatu pliku projektu (110 do 77)
+        run: sed -i '' 's/objectVersion = 110;/objectVersion = 77;/g' "Zadanie3.xcodeproj/project.pbxproj"
 
       - name: Kompilacja projektu za pomocą targetu
         run: |
