@@ -1,4 +1,4 @@
-name: Build iOS (Xcode 27.0)
+name: Build iOS
 
 on:
   push:
@@ -15,13 +15,16 @@ jobs:
       - name: Pobranie kodu z repozytorium
         uses: actions/checkout@v4
 
-      - name: Przełączenie środowiska na Xcode 27.0
+      - name: Lista zainstalowanych wersji Xcode na maszynie
+        run: ls -d /Applications/Xcode*.app
+
+      - name: Wybór najnowszej stabilnej wersji Xcode
         uses: maxim-lobanov/setup-xcode@v1
         with:
-          xcode-version: '27.0'
+          xcode-version: 'latest-stable'
 
-      - name: Wyświetlenie dostępnych targetów (diagnostyka)
-        run: xcodebuild -list -project "NazwaTwojegoProjektu.xcodeproj"
+      - name: Sprawdzenie aktywnej wersji Xcode
+        run: xcodebuild -version
 
       - name: Kompilacja projektu za pomocą targetu
         run: |
